@@ -18,7 +18,7 @@ E pressiono a opção de "Cadastros"
 Quando seleciono a opção "Contatos"
 Então sou redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
 E a página deve carregar corretamente
-
+```
 
 **Resultado esperado**: 
 - Navegação por menu funciona e leva à Listagem de Contatos.
