@@ -13,7 +13,9 @@
     * **Qualidade**
         * [Testes e QA](qualidade/Qualidade)
         * **Cenários de Teste Detalhados**
-            * [🎯 Gestão de Ameaças](qualidade/funcionalidades/Gestao-de-Ameacas)
+            * [🎯 Listagem de contatos](qualidade/funcionalidades/Listagem-de-Contatos)
+        * **Cenários de Teste Detalhados**
+            * [🎯 Criação de contatos](qualidade/funcionalidades/Criacao-de-Contatos)
     * **Políticas**
         * [Padrões e Convenções](politicas/Políticas)
     * **Regras de Negócio**
