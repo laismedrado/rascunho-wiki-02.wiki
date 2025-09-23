@@ -11,20 +11,14 @@ Cenários de teste para a tela de Listagem de Contatos
 - Página de Listagem de Contatos funcionando
  
 
-**Dados de teste**: 
-
-
-**Cenário: Site falso**
 ```gherkin
 Dado que estou logada na plataforma do BMS
 E pressiono o botão para expandir o "Menu Lateral"
 E pressiono a opção de "Cadastros"
-E visualizo as  opções de: Agências, Contatos, Marcas e Contas 
-Quando  pressiono a opção de "Cadastros"
-Então sou redirecionada para a página cuja url é: https://bms.brandmonitor.com.br/contact/
-E esta página contém o título: "Gerenciador de Contatos"
-E esta página contém um botão de "Novo Contato"
-E esta página contém 
+Quando seleciono a opção "Contatos"
+Então sou redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
+E a página deve carregar corretamente
+
 E em "URL ocorrência(s)", preencho a url
 E em "Arquivos e links anexados", preencho um link
 Quando pressiono Inserir
