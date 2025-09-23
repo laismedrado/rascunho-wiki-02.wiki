@@ -8,7 +8,7 @@ Cenários de teste para a tela de Listagem de Contatos
 **Prioridade**: Alta  
 **Pré-condições**: 
 - Usuário autenticado com permissão de visualização a tela de Listagem de Contatos
-- Página de Listagem de Contatos funcionando
+- Aplicação do BMS acessível
  
 
 ```gherkin
@@ -19,23 +19,18 @@ Quando seleciono a opção "Contatos"
 Então sou redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
 E a página deve carregar corretamente
 
-E em "URL ocorrência(s)", preencho a url
-E em "Arquivos e links anexados", preencho um link
-Quando pressiono Inserir
-E recebo a confirmação "200" de que foi gravado
-Então a ameaça deve estar presente na tabela
-```
 
 **Resultado esperado**: 
-- Modal de criação deve abrir corretamente
-- Campos específicos para Site Falso devem aparecer
-- API deve retornar status 200 de sucesso
-- Ameaça deve aparecer na tabela imediatamente
+- Navegação por menu funciona e leva à Listagem de Contatos.
+- A URL corresponde a https://bms.brandmonitor.com.br/contact/ 
+- Página renderizada sem erros críticos
 
 **Casos limite**:
-- URL inválida ou malformada
-- Campos obrigatórios em branco
-- Falha na API (status diferente de 200)
+- Menu lateral não expande (problema de renderização ou permissão).
+- Opção “Contatos” não aparece (falta de permissão ou bug de configuração).
+- Redirecionamento leva a uma URL incorreta 
+- Página demora a carregar ou apresenta erro 404 / 500.
+- Usuário autenticado mas sem permissão de acesso 
 
 **Observações**: 
 ```
