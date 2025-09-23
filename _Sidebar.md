@@ -14,7 +14,6 @@
         * [Testes e QA](qualidade/Qualidade)
         * **Cenários de Teste Detalhados**
             * [🎯 Listagem de contatos](qualidade/funcionalidades/Listagem-de-Contatos)
-        * **Cenários de Teste Detalhados**
             * [🎯 Criação de contatos](qualidade/funcionalidades/Criacao-de-Contatos)
     * **Políticas**
         * [Padrões e Convenções](politicas/Políticas)
