@@ -38,3 +38,38 @@ E a página deve carregar corretamente
 ```
 
 ---
+
+### CT001.2: Estrutura da  página
+**Prioridade**: Alta  
+**Pré-condições**: 
+- Usuária autenticada com permissão de visualização da Listagem de Contatos
+- Aplicação do BMS acessível
+- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+
+```gherkin
+Dado que estou na página de Listagem de Contatos
+Então a página exibe o título "Gerenciador de Contatos"
+E a página contém um botão "Novo Contato" visível
+E o botão "Novo Contato" está habilitado
+E contém uma tabela 
+
+```
+
+**Resultado esperado**: 
+- Título “Gerenciador de Contatos” visível e correto
+- Botão “Novo Contato” visível e habilitado
+- Tabela de  listagem de contatos visível 
+
+**Casos limite**:
+- Título divergente (ex.: “Gestor de Contatos”)
+- Título ausente 
+- Botão “Novo Contato” invisível, desabilitado ou sem ação configurada
+- Tabela de listagem de contatos 
+- Página carregada sem estilos (elementos presentes, porém ilegíveis)
+
+**Observações**: 
+```
+[Espaço para anotações durante execução]
+```
+
+---
