@@ -12,7 +12,7 @@
         * [Visão Geral](escopo-do-projeto/Escopo-do-Projeto)
     * **Qualidade**
         * [Testes e QA](qualidade/Qualidade)
-        * **Cenários de Teste Detalhados**
+        * **Suítes de Testes Detalhados**
             * [🎯 Listagem de contatos](qualidade/funcionalidades/Listagem-de-Contatos)
             * [🎯 Criação de contatos](qualidade/funcionalidades/Criacao-de-Contatos)
     * **Políticas**
