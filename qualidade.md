@@ -4,7 +4,7 @@ Cenários de teste para a tela de Listagem de Contatos
 
 ---
 <details>
-<summary>### CT001.1: Redirecionamento para a tela de Listagem de Contatos</summary>
+<summary><h3>CT001.1: Redirecionamento para a tela de Listagem de Contatos</h3></summary>
 **Prioridade**: Alta  
 **Pré-condições**: 
 - Usuário autenticado com permissão de visualização a tela de Listagem de Contatos
