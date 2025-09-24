@@ -5,8 +5,9 @@ Cenários de teste para a tela de Listagem de Contatos
 ---
 <details>
 <summary><h3>CT001.1: Redirecionamento para a tela de Listagem de Contatos</h3></summary>
-**Prioridade**: Alta  
-**Pré-condições**: 
+<strong>Prioridade</strong>: Alta  
+
+<strong>Pré-condições</strong>: 
 - Usuário autenticado com permissão de visualização a tela de Listagem de Contatos
 - Aplicação do BMS acessível
  
