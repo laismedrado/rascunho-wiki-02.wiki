@@ -1,5 +1,5 @@
 ## 🎯 Suíte de Testes - Listagem de Contatos 
-### Cenários de teste para a tela de Listagem de Contatos
+### CT001 Cenários de testes:
 
 <details>
 <summary><strong>CT001.1: Redirecionamento para a tela de Listagem de Contatos</strong></summary>
