@@ -45,7 +45,6 @@ E o título "Gerenciador de Contatos" deve estar visível na página
 <details> <summary><h3>CT001.2: Estrutura da  página de Listagem de Contatos</h3></summary>
 
 <strong>Prioridade</strong>: Alta  
-
 <strong>Pré-condições</strong>: 
 - Usuária autenticada com permissão de visualização da Listagem de Contatos
 - Aplicação do BMS acessível
