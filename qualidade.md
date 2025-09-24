@@ -170,6 +170,60 @@ E a listagem deve refletir apenas os filtros remanescentes
 ```
 </details>
 
+<details><summary><strong>Cenário 4.4 — Limpar todos os filtros</strong></summary>
+
+```gherkin
+
+Dado que apliquei múltiplos filtros na listagem de contatos
+Quando clico em "Limpar filtros"
+Então nenhum filtro deve permanecer ativo
+E a listagem deve retornar ao estado padrão (sem filtros)
+E a paginação deve ser reiniciada para a primeira página
+
+```
+</details>
+
+</details> <details><summary><strong>Cenário 4.5 — Pesquisa com resultados</strong></summary>
+
+```gherkin
+
+Dado que estou na página de Listagem de Contatos
+Quando pesquiso pelo termo "123marcas.com.br" no campo de busca
+Então a listagem deve exibir apenas contatos cujo Domínio, Nome ou Email contenham "123marcas.com.br"
+E a paginação deve ser reiniciada para a primeira página
+
+
+```
+</details>
+
+</details> <details><summary><strong>Cenário 4.6 — Pesquisa sem resultados</strong></summary>
+
+```gherkin
+
+Dado que estou na página de Listagem de Contatos
+Quando pesquiso pelo termo "zzzinexistentezzz" no campo de busca
+Então a listagem deve exibir a mensagem "Nenhum registro encontrado"
+E não deve exibir registros na tabela
+E a paginação deve ser reiniciada para a primeira página
+
+```
+</details>
+
+Resultado esperado (geral do CT001.4):
+- Filtros diferentes acumulam em AND; a listagem respeita simultaneamente Categoria, Tipo, Tipo Marca e OptOut.
+- Remoção individual mantém os demais filtros ativos.
+- Limpar filtros remove todos e restaura o estado padrão.
+- Pesquisa atua sobre Domínio/Nome/Email e pode combinar com filtros.
+- Paginação reiniciada para a página 1 sempre que filtros/pesquisa mudam.
+- Mensagem de vazio exibida quando não há resultados.
+
+Casos limite:
+- Filtros aplicados e a página não volta para a página 1.
+- Combinação AND retorna registros fora do critério.
+- Remover um filtro limpa todos indevidamente.
+- Pesquisa não tratar acentos/maiúsculas/minúsculas.
+- Paginação mostra página “vazia” após filtrar.
+- Mensagem de “Nenhum registro encontrado” ausente quando deveria.
 
 </details>
 
