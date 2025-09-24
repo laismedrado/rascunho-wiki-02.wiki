@@ -326,7 +326,7 @@ E o título "Dados de Contato" deve estar visível
 ```
 </details>
 
-<details><summary><strong>CT001.8 — Excluir último registro da página</strong></summary>
+<details><summary><strong>CT001.8 — Excluir registro da página</strong></summary>
 
 ```gherkin
 Dado que estou na página N (>1) da listagem de contatos
