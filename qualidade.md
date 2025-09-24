@@ -183,7 +183,7 @@ E a paginação deve ser reiniciada para a primeira página
 ```
 </details>
 
-</details> <details><summary><strong>Cenário 4.5 — Pesquisa com resultados</strong></summary>
+<details><summary><strong>Cenário 4.5 — Pesquisa com resultados</strong></summary>
 
 ```gherkin
 
@@ -196,7 +196,7 @@ E a paginação deve ser reiniciada para a primeira página
 ```
 </details>
 
-</details> <details><summary><strong>Cenário 4.6 — Pesquisa sem resultados</strong></summary>
+<details><summary><strong>Cenário 4.6 — Pesquisa sem resultados</strong></summary>
 
 ```gherkin
 
