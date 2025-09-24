@@ -79,25 +79,37 @@ E deve conter a paginação para navegar entre os registros
 
 <details> <summary><strong>CT001.3: Paginação</strong></summary>
 
-<strong>Prioridade</strong>: Média 
+<strong>Prioridade</strong>: Média  
 <strong>Pré-condições</strong>: 
-- Usuária autenticada com permissão de visualização da Listagem de Contatos
+- Usuário(a) autenticado(a) com permissão de visualização da Listagem de Contatos
 - Aplicação do BMS acessível
-- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+- Usuário(a) já se encontra na página https://bms.brandmonitor.com.br/contact/
+- A listagem deve conter mais registros do que o limite exibido por página (mais de 15 contatos).
 
 ```gherkin
 Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então 
-E deve 
+E estou na página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Quando visualizo a tabela de contatos
+Então deve exibir no rodapé a paginação com a mensagem "Exibindo 1 até 15 de X linhas"
+E deve existir botões ou links para navegar entre as páginas
+Quando clico no botão para ir à próxima página
+Então os registros exibidos devem ser atualizados para a faixa "16 até 30 de X linhas"
+E ao retornar para a primeira página, a tabela deve exibir novamente os contatos de "1 até 15"
+
 
 ```
 
 **Resultado esperado**: 
-- 
+- A mensagem de paginação é exibida corretamente, indicando a faixa de registros atual.
+- Os botões ou links de navegação da paginação estão visíveis e habilitados.
+- Clicar em Próxima Página atualiza corretamente os registros exibidos.
+- Clicar em Primeira Página retorna corretamente aos primeiros registros.
+- Não ocorrem erros de carregamento nem inconsistências na exibição.
 
 **Casos limite**:
-- 
+- Paginação não aparecer mesmo com mais registros do que o limite.
+- Botões de navegação desabilitados ou inoperantes.
+- Mensagem de faixa de registros exibida incorretamente.
 
 **Observações**: 
 ```
