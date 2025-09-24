@@ -1,10 +1,10 @@
-# 🎯 Listagem de Contatos - Cenários de Teste
+# 🎯 Suíte de Testes - Listagem de Contatos 
 
 Cenários de teste para a tela de Listagem de Contatos
 
 ---
 
-### CT001.1: Carregamento dos elementos na página
+### CT001.1: Redirecionamento para a tela de Listagem de Contatos
 **Prioridade**: Alta  
 **Pré-condições**: 
 - Usuário autenticado com permissão de visualização a tela de Listagem de Contatos
@@ -17,20 +17,23 @@ E pressiono o botão para expandir o "Menu Lateral"
 E pressiono a opção de "Cadastros"
 Quando seleciono a opção "Contatos"
 Então sou redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
-E a página deve carregar corretamente
+E o título "Gerenciador de Contatos" deve estar visível na página
+E deve conter uma tabela
+E deve conter um botão "Novo Contato"
 ```
 
 **Resultado esperado**: 
-- Navegação por menu funciona e leva à Listagem de Contatos.
-- A URL corresponde a https://bms.brandmonitor.com.br/contact/ 
-- Página renderizada sem erros críticos
+- Redirecionamento para a URL exata: https://bms.brandmonitor.com.br/contact/.
+- O título “Gerenciador de Contatos” está visível.
+- Haver uma tabela na página.
+- O botão “Novo Contato” está visível e habilitado.
 
 **Casos limite**:
-- Menu lateral não expande (problema de renderização ou permissão).
-- Opção “Contatos” não aparece (falta de permissão ou bug de configuração).
-- Redirecionamento leva a uma URL incorreta 
-- Página demora a carregar ou apresenta erro 404 / 500.
-- Usuário autenticado mas sem permissão de acesso 
+- Menu lateral não expandir (problema de renderização ou permissão).
+- Opção “Contatos” não aparecer (falta de permissão ou bug de configuração).
+- Redirecionamento levar a uma URL incorreta 
+- Página demorar para carregar ou apresenta erro 404 / 500.
+- Usuário autenticado mas sem permissão de acesso a Tela de Listagem de Contatos
 
 **Observações**: 
 ```
@@ -39,7 +42,8 @@ E a página deve carregar corretamente
 
 ---
 
-### CT001.2: Estrutura da  página
+
+### CT001.2: Estrutura da  página de Listagem de Contatos
 **Prioridade**: Alta  
 **Pré-condições**: 
 - Usuária autenticada com permissão de visualização da Listagem de Contatos
@@ -47,25 +51,28 @@ E a página deve carregar corretamente
 - Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
 
 ```gherkin
-Dado que estou na página de Listagem de Contatos
-Então a página exibe o título "Gerenciador de Contatos"
-E a página contém um botão "Novo Contato" visível
-E o botão "Novo Contato" está habilitado
-E contém uma tabela 
+Dado que estou logada na plataforma do BMS
+Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Então o título "Gerenciador de Contatos" deve estar visível
+E deve conter os filtros principais "Categoria", "Tipo", "Tipo Marca" e "OptOut"
+E deve conter a tabela de contatos com cabeçalhos "Domínio", "Marca", "Nome", "Email", "Categoria", "Tipo de Contato", "Tipo de Marca" e "OptOut"
+E deve conter o botão "Novo Contato"
+E deve conter a paginação para navegar entre os registros
 
 ```
 
 **Resultado esperado**: 
-- Título “Gerenciador de Contatos” visível e correto
-- Botão “Novo Contato” visível e habilitado
-- Tabela de  listagem de contatos visível 
+- O título “Gerenciador de Contatos” é exibido corretamente.
+- Os filtros principais (Categoria, Tipo, Tipo Marca e OptOut) estão visíveis e habilitados.
+- A tabela exibe os cabeçalhos corretos das colunas: Domínio, Marca, Nome, Email, Categoria, Tipo de Contato, Tipo de Marca e OptOut.
+- O botão “Novo Contato” está visível e habilitado.
+- A paginação da listagem está visível e funcionando (exibe número de registros e botões de navegação).
 
 **Casos limite**:
-- Título divergente (ex.: “Gestor de Contatos”)
-- Título ausente 
-- Botão “Novo Contato” invisível, desabilitado ou sem ação configurada
-- Tabela de listagem de contatos 
-- Página carregada sem estilos (elementos presentes, porém ilegíveis)
+- Filtros não carregarem corretamente.
+- Cabeçalhos da tabela não aparecerem.
+- Botão “Novo Contato” desabilitado ou ausente.
+- Paginação ausente ou quebrada.
 
 **Observações**: 
 ```
