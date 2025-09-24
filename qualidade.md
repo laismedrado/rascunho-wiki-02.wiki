@@ -118,33 +118,61 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 </details>
 
 
-<details> <summary><strong>CT001.4: Filtros e pesquisa</strong></summary>
+<details> 
+<summary><strong>CT001.4: Filtros e pesquisa</strong></summary>
 
-<strong>Prioridade</strong>: Média 
-<strong>Pré-condições</strong>: 
-- Usuária autenticada com permissão de visualização da Listagem de Contatos
-- Aplicação do BMS acessível
-- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+<strong>Prioridade</strong>: Alta  
+<strong>Pré-condições</strong>:  
+- Usuária autenticada com permissão de visualização da Listagem de Contatos  
+- Aplicação do BMS acessível  
+- Usuária na página https://bms.brandmonitor.com.br/contact/  
+- Massa de dados com diferentes valores para: Categoria, Tipo, Tipo Marca e OptOut  
+
+---
+
+<details><summary><strong>Cenário 4.1 — Aplicar um único filtro (Categoria)</strong></summary>
 
 ```gherkin
-Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então 
-E deve 
+Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
+Quando seleciono o filtro "Categoria" com o valor "Premium Principal"
+Então a listagem deve exibir apenas contatos com Categoria "Premium Principal"
+E a paginação deve ser reiniciada para a primeira página
 
-```
 
-**Resultado esperado**: 
-- 
-
-**Casos limite**:
-- 
-
-**Observações**: 
-```
-[Espaço para anotações durante execução]
 ```
 </details>
+
+<details><summary><strong>Cenário 4.2 — Acúmulo (AND) entre filtros diferentes</strong></summary>
+
+```gherkin
+
+Dado que estou na página de Listagem de Contatos
+Quando aplico o filtro "Categoria" = "Premium Principal"
+E aplico também o filtro "Tipo" = "Direto"
+E aplico também o filtro "Tipo Marca" = "Anunciante"
+E aplico também o filtro "OptOut" = "Não"
+Então a listagem deve exibir apenas contatos que atendam simultaneamente a todos os filtros aplicados
+E a paginação deve ser reiniciada para a primeira página
+
+```
+
+</details>
+
+<details><summary><strong>Cenário 4.3 — Remover apenas um filtro mantendo os demais</strong></summary>
+
+```gherkin
+
+Dado que apliquei os filtros "Categoria" = "Premium Principal", "Tipo" = "Direto", "Tipo Marca" = "Anunciante" e "OptOut" = "Não"
+Quando removo apenas o filtro "Tipo Marca"
+Então permanecem ativos "Categoria" = "Premium Principal", "Tipo" = "Direto" e "OptOut" = "Não"
+E a listagem deve refletir apenas os filtros remanescentes
+
+```
+</details>
+
+
+</details>
+
 
 <details> <summary><strong>CT001.5: Ordenação de colunas</strong></summary>
 
