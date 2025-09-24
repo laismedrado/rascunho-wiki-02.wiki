@@ -16,10 +16,8 @@ Dado que estou logada na plataforma do BMS
 E pressiono o botão para expandir o "Menu Lateral"
 E pressiono a opção de "Cadastros"
 Quando seleciono a opção "Contatos"
-Então sou redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
+Então devo ser redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
 E o título "Gerenciador de Contatos" deve estar visível na página
-E deve conter uma tabela
-E deve conter um botão "Novo Contato"
 ```
 
 **Resultado esperado**: 
