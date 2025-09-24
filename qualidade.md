@@ -308,19 +308,49 @@ E o título "Dados de Contato" deve estar visível
 ```gherkin
 Dado que estou logada na plataforma do BMS
 E estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Quando clico no ícone de visualização um contato
+Quando clico no ícone de visualização de contato
 Então devo ser redirecionada para a página cujo a URL é: https://bms.brandmonitor.com.br/contact/show/?id=
 E o título "Dados de Contato" deve estar visível
 ```
-
 **Resultado esperado**: 
-- 
+- Navegação para a página de detalhes do contato com ID válido (ex.: /contact/show?id=123 ou /contact/show/?id=123).
+- O título “Dados de Contato” está visível.
 
 **Casos limite**:
-- 
+- Ícone de visualização ausente/desabilitado (permissão/feature).
+- Redirecionamento para URL incorreta (sem /contact/show ou sem id).
 
 **Observações**: 
 ```
 [Espaço para anotações durante execução]
 ```
 </details>
+
+<details><summary><strong>CT001.8 — Excluir último registro da página</strong></summary>
+
+```gherkin
+Dado que estou na página N (>1) da listagem de contatos
+E há apenas 1 registro visível nessa página
+Quando excluo esse registro confirmando no modal
+Então a listagem deve reacomodar a paginação para uma página válida (ex.: voltar para a página N-1)
+E não deve exibir estado de página vazia indevido
+```
+
+**Resultado esperado**: 
+
+- Modal de confirmação abre com mensagem clara e botões Cancelar/Excluir.
+- Ao cancelar, nenhum dado é alterado.
+- Ao confirmar, é apresentada mensagem de sucesso e o contato deixa de constar na listagem e em buscas.
+
+**Casos limite**:
+- Usuária sem permissão de exclusão 
+- Ícone oculto ou desabilitado; 
+- Erro de rede/servidor (5xx) ao confirma, exibir mensagem de erro e manter o contato na listagem.
+- Soft delete vs hard delete: se for soft, verificar que o contato some da listagem padrão (ou fica marcado como Inativo) conforme regra do produto.
+
+**Observações**: 
+```
+[Espaço para anotações durante execução]
+```
+</details>
+
