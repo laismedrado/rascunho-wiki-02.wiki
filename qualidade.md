@@ -1,10 +1,8 @@
-# 🎯 Suíte de Testes - Listagem de Contatos 
+## 🎯 Suíte de Testes - Listagem de Contatos 
+### Cenários de teste para a tela de Listagem de Contatos
 
-Cenários de teste para a tela de Listagem de Contatos
-
----
 <details>
-<summary><h3>CT001.1: Redirecionamento para a tela de Listagem de Contatos</h3></summary>
+<summary><strong>CT001.1: Redirecionamento para a tela de Listagem de Contatos</strong></summary>
 <strong>Prioridade</strong>: Alta  
 
 <strong>Pré-condições</strong>: 
@@ -39,10 +37,8 @@ E o título "Gerenciador de Contatos" deve estar visível na página
 [Espaço para anotações durante execução]
 ```
 </details>
----
 
-
-<details> <summary><h3>CT001.2: Estrutura da  página de Listagem de Contatos</h3></summary>
+<details> <summary><strong>CT001.2: Estrutura da  página de Listagem de Contatos</strong></summary>
 
 <strong>Prioridade</strong>: Alta  
 <strong>Pré-condições</strong>: 
@@ -79,4 +75,4 @@ E deve conter a paginação para navegar entre os registros
 [Espaço para anotações durante execução]
 ```
 </details>
----
+
