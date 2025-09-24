@@ -77,7 +77,7 @@ E deve conter a paginação para navegar entre os registros
 </details>
 
 
-<details> <summary><strong>CT001.3: Paginação.</strong></summary>
+<details> <summary><strong>CT001.3: Paginação</strong></summary>
 
 <strong>Prioridade</strong>: Média 
 <strong>Pré-condições</strong>: 
@@ -134,3 +134,87 @@ E deve
 ```
 </details>
 
+<details> <summary><strong>CT001.5: Ordenação de colunas</strong></summary>
+
+<strong>Prioridade</strong>: Média 
+<strong>Pré-condições</strong>: 
+- Usuária autenticada com permissão de visualização da Listagem de Contatos
+- Aplicação do BMS acessível
+- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+
+```gherkin
+Dado que estou logada na plataforma do BMS
+Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Então 
+E deve 
+
+```
+
+**Resultado esperado**: 
+- 
+
+**Casos limite**:
+- 
+
+**Observações**: 
+```
+[Espaço para anotações durante execução]
+```
+</details>
+
+
+<details> <summary><strong>CT001.6: Ação de Novo Contato</strong></summary>
+
+<strong>Prioridade</strong>: Média 
+<strong>Pré-condições</strong>: 
+- Usuária autenticada com permissão de visualização da Listagem de Contatos
+- Aplicação do BMS acessível
+- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+
+```gherkin
+Dado que estou logada na plataforma do BMS
+Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Então 
+E deve 
+
+```
+
+**Resultado esperado**: 
+- 
+
+**Casos limite**:
+- 
+
+**Observações**: 
+```
+[Espaço para anotações durante execução]
+```
+</details>
+
+<details> <summary><strong>CT001.7: Visualização/Edição de contato</strong></summary>
+
+<strong>Prioridade</strong>: Média 
+<strong>Pré-condições</strong>: 
+- Usuária autenticada com permissão de visualização da Listagem de Contatos
+- Aplicação do BMS acessível
+- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
+
+```gherkin
+Dado que estou logada na plataforma do BMS
+Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Então 
+E deve 
+
+```
+
+**Resultado esperado**: 
+- 
+
+**Casos limite**:
+- 
+
+**Observações**: 
+```
+[Espaço para anotações durante execução]
+```
+</details>
