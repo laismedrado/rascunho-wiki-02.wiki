@@ -228,7 +228,7 @@ Casos limite:
 </details>
 
 
-<details> <summary><strong>CT001.5: Ordenação de colunas</strong></summary>
+<details> <summary><strong>CT001.5: Exibir cabeçalhos na ordem e com os títulos corretos</strong></summary>
 
 <strong>Prioridade</strong>: Média 
 <strong>Pré-condições</strong>: 
@@ -237,18 +237,26 @@ Casos limite:
 - Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
 
 ```gherkin
-Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então 
-E deve 
+ Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
+ Quando a tabela de contatos for exibida
+ Então os cabeçalhos devem estar visíveis e na seguinte ordem:
+    | Domínio         |
+    | Marca           |
+    | Nome            |
+    | Email           |
+    | Categoria       |
+    | Tipo de Contato |
+    | Tipo de Marca   |
+    | OptOut          |
 
 ```
 
 **Resultado esperado**: 
-- 
+- A tabela apresenta exatamente 8 cabeçalhos visíveis na ordem: Domínio, Marca, Nome, Email, Categoria, Tipo de Contato, Tipo de Marca, OptOut.
 
 **Casos limite**:
-- 
+- Ordem trocada de qualquer cabeçalho (ex.: “Nome” antes de “Marca”).
+- Coluna faltando ou coluna extra não especificada.
 
 **Observações**: 
 ```
@@ -257,7 +265,7 @@ E deve
 </details>
 
 
-<details> <summary><strong>CT001.6: Ação de Novo Contato</strong></summary>
+<details> <summary><strong>CT001.6: Redirecionamento para a página de Criação de Contatos</strong></summary>
 
 <strong>Prioridade</strong>: Média 
 <strong>Pré-condições</strong>: 
@@ -267,17 +275,21 @@ E deve
 
 ```gherkin
 Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então 
-E deve 
+E estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Quando clico no botão "Novo Contato"
+Então devo ser redirecionada para a página cujo a URL é: https://bms.brandmonitor.com.br/contact/new/
+E o título "Dados de Contato" deve estar visível
 
 ```
 
 **Resultado esperado**: 
-- 
+- Navegação para a URL exata: https://bms.brandmonitor.com.br/contact/new/ 
+- O título “Dados de Contato” está visível na página de criação.
+- A página carrega sem erros (status 200; ausência de mensagens de erro/toasts inesperados).
 
 **Casos limite**:
-- 
+- Botão “Novo Contato” não visível ou desabilitado.
+- Redirecionamento para URL incorreta ou abertura em modal em vez de página (comportamento divergente do esperado).
 
 **Observações**: 
 ```
@@ -295,10 +307,10 @@ E deve
 
 ```gherkin
 Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então 
-E deve 
-
+E estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
+Quando clico no ícone de visualização um contato
+Então devo ser redirecionada para a página cujo a URL é: https://bms.brandmonitor.com.br/contact/show/?id=
+E o título "Dados de Contato" deve estar visível
 ```
 
 **Resultado esperado**: 
