@@ -47,13 +47,19 @@ E o título "Gerenciador de Contatos" deve estar visível na página
 - Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
 
 ```gherkin
-Dado que estou logada na plataforma do BMS
-Quando estou na  página de Listagem de Contatos, cuja URL é "https://bms.brandmonitor.com.br/contact/"
-Então o título "Gerenciador de Contatos" deve estar visível
-E deve conter os filtros principais "Categoria", "Tipo", "Tipo Marca" e "OptOut"
-E deve conter a tabela de contatos com cabeçalhos "Domínio", "Marca", "Nome", "Email", "Categoria", "Tipo de Contato", "Tipo de Marca" e "OptOut"
-E deve conter o botão "Novo Contato"
-E deve conter a paginação para navegar entre os registros
+  Dado que estou logada na plataforma do BMS
+  Quando acesso a página de Listagem de Contatos na URL "https://bms.brandmonitor.com.br/contact/"
+  Então o título "Gerenciador de Contatos" deve estar visível
+  E deve existir um campo de busca por nome, email ou domínio com placeholder "Pesquisar por Nome, Email ou Domínio"
+  E deve existir um campo de busca por marca com placeholder "Pesquisar por Marca"
+  E deve existir o filtro "Categoria" com as opções "Premium Principal", "Triados", "Respondeu", "Premium Outros" e "Todos"
+  E deve existir o filtro "Tipo" com as opções "Agência", "Direto", "Escritório", "Outros" e "Todos"
+  E deve existir o filtro "Tipo Marca" com as opções "Cliente", "Prospect", "Anunciante", "Churn" e "Todos"
+  E deve existir o filtro "OptOut" com as opções "Sim", "Não" e "Todos"
+  E deve existir o botão "Novo Contato"
+  E deve existir a tabela de contatos com cabeçalhos "Domínio", "Marca", "Nome", "Email", "Categoria", "Tipo de Contato", "Tipo de Marca" e "OptOut"
+  E deve existir as ações "Visualizar", "Editar" e "Deletar" para cada contato
+  E deve existir a paginação contendo o texto "Exibindo" e os controles de navegação
 
 ```
 
