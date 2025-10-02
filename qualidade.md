@@ -171,10 +171,13 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 
 ```gherkin
 
-Dado que apliquei os filtros "Categoria" = "Premium Principal", "Tipo" = "Direto", "Tipo Marca" = "Anunciante" e "OptOut" = "Não"
-Quando removo apenas o filtro "Tipo Marca"
-Então permanecem ativos "Categoria" = "Premium Principal", "Tipo" = "Direto" e "OptOut" = "Não"
-E a listagem deve refletir apenas os filtros remanescentes
+  Dado que estou na página de Listagem de Contatos "https://stage-bms.brandmonitor.com.br/contact/"
+  E aplico os filtros "Tipo" = "Direto", "Tipo de Marca" = "Anunciante" e "OptOut" = "Sim"
+  E aplico o filtro "Categoria" = "Triados"
+  Quando altero apenas o filtro "Categoria" para "Todos"
+  Então deve existir pelo menos um resultado na tabela
+  E a listagem deve exibir múltiplos valores na coluna "Categoria"
+  E os filtros "Tipo" = "Direto", "Tipo de Marca" = "Anunciante" e "OptOut" = "Sim" devem permanecer aplicados
 
 ```
 </details>
