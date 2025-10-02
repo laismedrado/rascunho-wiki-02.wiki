@@ -142,10 +142,11 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 <details><summary><strong>Cenário 4.1 — Aplicar um único filtro (Categoria)</strong></summary>
 
 ```gherkin
-Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
-Quando seleciono o filtro "Categoria" com o valor "Premium Principal"
-Então a listagem deve exibir apenas contatos com Categoria "Premium Principal"
-E a paginação deve ser reiniciada para a primeira página
+  Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
+  E navego até a página 3 da listagem
+  Quando seleciono o filtro "Categoria" com o valor "Premium Principal"
+  Então a paginação deve ser reiniciada para a primeira página
+  E a listagem deve exibir apenas contatos com Categoria "Premium Principal"
 
 
 ```
