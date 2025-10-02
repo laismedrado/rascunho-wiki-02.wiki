@@ -11,12 +11,12 @@
  
 
 ```gherkin
-Dado que estou logada na plataforma do BMS
-E pressiono o botão para expandir o "Menu Lateral"
-E pressiono a opção de "Cadastros"
-Quando seleciono a opção "Contatos"
-Então devo ser redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
-E o título "Gerenciador de Contatos" deve estar visível na página
+    Dado que estou logada na plataforma do BMS
+    E pressiono o botão para expandir o "Menu Lateral"
+    E pressiono a opção "Cadastros"
+    Quando seleciono a opção "Contatos"
+    Então devo ser redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
+    E o título "Gerenciador de Contatos" deve estar visível na página
 ```
 
 **Resultado esperado**: 
