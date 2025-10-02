@@ -12,11 +12,14 @@
 
 ```gherkin
     Dado que estou logada na plataforma do BMS
-    E pressiono o botão para expandir o "Menu Lateral"
-    E pressiono a opção "Cadastros"
-    Quando seleciono a opção "Contatos"
-    Então devo ser redirecionada para a URL "https://bms.brandmonitor.com.br/contact/"
-    E o título "Gerenciador de Contatos" deve estar visível na página
+    E estou na página de Listagem de Contatos, cuja URL é "https://stage-bms.brandmonitor.com.br/contact/"
+    Quando visualizo a tabela de contatos
+    Então deve exibir no rodapé a paginação com a mensagem "Exibindo 1 até 15 de X linhas"
+    E deve existir botões ou links para navegar entre as páginas
+    Quando clico no botão para ir à próxima página
+    Então os registros exibidos devem ser atualizados para a faixa "16 até 30 de X linhas"
+    E ao retornar para a primeira página
+    Então a tabela deve exibir novamente os contatos de "1 até 15"
 ```
 
 **Resultado esperado**: 
