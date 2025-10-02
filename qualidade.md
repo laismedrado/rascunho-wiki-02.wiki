@@ -156,14 +156,13 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 
 ```gherkin
 
-Dado que estou na página de Listagem de Contatos
-Quando aplico o filtro "Categoria" = "Premium Principal"
-E aplico também o filtro "Tipo" = "Direto"
-E aplico também o filtro "Tipo Marca" = "Anunciante"
-E aplico também o filtro "OptOut" = "Não"
-Então a listagem deve exibir apenas contatos que atendam simultaneamente a todos os filtros aplicados
-E a paginação deve ser reiniciada para a primeira página
-
+  Dado que estou na página de Listagem de Contatos "https://stage-bms.brandmonitor.com.br/contact/"
+  Quando aplico o filtro "Categoria" = "Premium Outros"
+  E aplico também o filtro "Tipo" = "Agência"
+  E aplico também o filtro "Tipo de Marca" = "Cliente"
+  E aplico também o filtro "OptOut" = "Não"
+  Então a listagem deve exibir apenas contatos que atendam simultaneamente a todos os filtros aplicados
+  E deve existir pelo menos um resultado na tabela
 ```
 
 </details>
