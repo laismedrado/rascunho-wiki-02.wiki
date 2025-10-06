@@ -128,7 +128,7 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 
 
 <details> 
-<summary><strong>CT001.4: Filtros e pesquisa</strong></summary>
+<summary><strong>CT001.4:Aplicação do filtro  (Categoria) e reinício da paginação</strong></summary>
 
 <strong>Prioridade</strong>: Alta  
 <strong>Pré-condições</strong>:  
@@ -139,7 +139,6 @@ E ao retornar para a primeira página, a tabela deve exibir novamente os contato
 
 ---
 
-<details><summary><strong>Cenário 4.1 — Aplicar um único filtro (Categoria)</strong></summary>
 
 ```gherkin
   Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
