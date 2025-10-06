@@ -235,49 +235,13 @@ Casos limite:
 - Remover um filtro limpa todos indevidamente.
 - Pesquisa não tratar acentos/maiúsculas/minúsculas.
 - Paginação mostra página “vazia” após filtrar.
-- Mensagem de “Nenhum registro encontrado” ausente quando deveria.
+- Mensagem de “Nenhum registro encontrado” ausente quando deveri
 
 </details>
 
 
-<details> <summary><strong>CT001.5: Exibir cabeçalhos na ordem e com os títulos corretos</strong></summary>
 
-<strong>Prioridade</strong>: Média 
-<strong>Pré-condições</strong>: 
-- Usuária autenticada com permissão de visualização da Listagem de Contatos
-- Aplicação do BMS acessível
-- Usuária já se encontra na página https://bms.brandmonitor.com.br/contact/
-
-```gherkin
- Dado que estou na página de Listagem de Contatos "https://bms.brandmonitor.com.br/contact/"
- Quando a tabela de contatos for exibida
- Então os cabeçalhos devem estar visíveis e na seguinte ordem:
-    | Domínio         |
-    | Marca           |
-    | Nome            |
-    | Email           |
-    | Categoria       |
-    | Tipo de Contato |
-    | Tipo de Marca   |
-    | OptOut          |
-
-```
-
-**Resultado esperado**: 
-- A tabela apresenta exatamente 8 cabeçalhos visíveis na ordem: Domínio, Marca, Nome, Email, Categoria, Tipo de Contato, Tipo de Marca, OptOut.
-
-**Casos limite**:
-- Ordem trocada de qualquer cabeçalho (ex.: “Nome” antes de “Marca”).
-- Coluna faltando ou coluna extra não especificada.
-
-**Observações**: 
-```
-[Espaço para anotações durante execução]
-```
-</details>
-
-
-<details> <summary><strong>CT001.6: Redirecionamento para a página de Criação de Contatos</strong></summary>
+<details> <summary><strong>CT001.5: Redirecionamento para a página de Criação de Contatos</strong></summary>
 
 <strong>Prioridade</strong>: Média 
 <strong>Pré-condições</strong>: 
@@ -309,7 +273,7 @@ E o título "Dados de Contato" deve estar visível
 ```
 </details>
 
-<details> <summary><strong>CT001.7: Visualização/Edição de contato</strong></summary>
+<details> <summary><strong>CT001.6: Visualização/Edição de contato</strong></summary>
 
 <strong>Prioridade</strong>: Média 
 <strong>Pré-condições</strong>: 
